@@ -71,7 +71,7 @@ python3 evaluate.py                # run the tamper suite, print N/N results
 wrong key is refused (exit 2 for missing or short, 1 for a wrong key).
 `evaluate.py` makes its own random key per run.
 
-Tests: `pip install pytest && python3 -m pytest -v`. Run in place; this is not an installable package.
+Tests: `pip install pytest && python3 -m pytest -v`. Runs in place with no install; `pip install .` also works.
 
 In a container: `docker build -t agent-trace-receipts . && docker run --rm agent-trace-receipts`
 
