@@ -1,11 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "agent-trace-receipts"
 version = "0.1.0"
 description = "Tamper-evident traces for AI agent runs, with a verifier that refuses bad ones."
 requires-python = ">=3.10"
 license = { text = "MIT" }
+dependencies = []
 
 [tool.pytest.ini_options]
 addopts = "-p no:cacheprovider"
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.setuptools]
+py-modules = ["agent", "evaluate", "metrics", "multiagent", "mutants", "trace", "verify"]

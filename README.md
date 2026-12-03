@@ -16,6 +16,19 @@ HMAC-SHA256 chain keyed by a secret you hold) and ships a verifier that refuses
 a bad one. Zero marginal cost: Python standard library only, no network, no
 API key, no model.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    D["data/*.json<br/>invoices, purchase orders, pricing"] --> A["agent.py<br/>reconcile()"]
+    A --> R["trace.py<br/>Recorder, chain_hash, head_mac"]
+    R --> T["trace file + signed head"]
+    T --> V["verify.py<br/>verify_trace()"]
+    V --> E["evaluate.py<br/>tamper suite"]
+    E --> M["mutants.py<br/>one defense removed at a time"]
+    V --> P["tests/<br/>pytest"]
+```
+
 The title line this README carried before the standard layout, kept as written:
 
 ```text
@@ -59,6 +72,8 @@ wrong key is refused (exit 2 for missing or short, 1 for a wrong key).
 `evaluate.py` makes its own random key per run.
 
 Tests: `pip install pytest && python3 -m pytest -v`. Run in place; this is not an installable package.
+
+In a container: `docker build -t agent-trace-receipts . && docker run --rm agent-trace-receipts`
 
 ## Normal procedure
 
