@@ -435,7 +435,7 @@ java/        Java 17 verifier: chain check, Merkle log proofs, CLI, tests, fixtu
 scripts/     verify-java.sh runs the Java tests, CLI checks and its own selftest
 ```
 
-## Architecture
+## File map
 
 | Path | Role | Lines |
 |---|---|---|
