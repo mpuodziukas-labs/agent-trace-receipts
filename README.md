@@ -46,7 +46,6 @@ The title line this README carried before the standard layout, kept as written:
 | Out of scope | Truth of tool outputs, key management, non-repudiation toward a third party, older-valid-trace replacement and concurrent tool calls (see Limitations). |
 | Owner | Michael Puodziukas, michael@puodziukas.dev |
 | Opened | 2026-10-02 |
-| Last verified | 2026-10-25, `\| Tampered traces refused: reversed_times \| 19/19 \|` |
 | Oracle | `python3 evaluate.py`, last line `\| Tampered traces refused: reversed_times \| 19/19 \|`; `python3 mutants.py`, last line `mutants killed 18/18` |
 | Dependencies | Runtime: Python 3 standard library only. Test: pytest. |
 | Supported platforms | macOS (both oracles measured here, rc=0); Linux through the ubuntu-latest runner in .github/workflows/ci.yml (not measured here). |
