@@ -70,7 +70,7 @@ python3 evaluate.py                # run the tamper suite, print N/N results
 wrong key is refused (exit 2 for missing or short, 1 for a wrong key).
 `evaluate.py` makes its own random key per run.
 
-Tests: `pip install pytest && python3 -m pytest -v`. Runs in place with no install; `pip install .` also works.
+Tests: `python3 -m pip install --require-hashes -r requirements-dev.txt && python3 -m pytest -v`. Runs in place with no install; `pip install .` also works.
 
 In a container: `docker build -t agent-trace-receipts . && docker run --rm agent-trace-receipts`
 
@@ -97,7 +97,7 @@ In a container: `docker build -t agent-trace-receipts . && docker run --rm agent
 | `verify.py` exits 1 and names a reason | The trace was edited, truncated, renamed or recorded with a different key | Read the named reason for the refused file and compare it with the key used by the recorder | `python3 verify.py traces --expect` |
 | `agent.py` refuses to write a trace | The trace file already exists and the recorder will not overwrite it | Pass `--force` only when the old trace is not needed | `python3 agent.py --out traces --force` |
 | `mutants.py` prints a LIVE line | A removed defense that the tests do not detect, which is a gap in the tests | Add or tighten a test until that line prints RED | `python3 mutants.py` |
-| `mutants.py` prints `control FAIL` or `pattern matched` | The unmodified tests fail in the copy (for example pytest is missing), or the source line a mutant targets has moved | Run `pip install pytest`, or update the pattern in `mutants.py` | `python3 mutants.py` |
+| `mutants.py` prints `control FAIL` or `pattern matched` | The unmodified tests fail in the copy (for example pytest is missing), or the source line a mutant targets has moved | Run `python3 -m pip install --require-hashes -r requirements-dev.txt`, or update the pattern in `mutants.py` | `python3 mutants.py` |
 
 ## Emergency procedure
 
