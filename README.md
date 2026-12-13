@@ -1,6 +1,6 @@
 # agent-trace-receipts
 
-Proves: agent observability and audit trail (OpenTelemetry-style receipts). Verify in 60s: `python3 evaluate.py`.
+Proves: agent observability and audit trail (OpenTelemetry-style receipts). Verify in 60s: `python3 evaluate.py` (no key, no install; see Quickstart).
 
 Where this fits: NIST AI RMF function MEASURE. Sources in SOURCES.md.
 
@@ -50,13 +50,6 @@ The title line this README carried before the standard layout, kept as written:
 | Dependencies | Runtime: Python 3 standard library only. Test: pytest. |
 | Supported platforms | macOS (both oracles measured here, rc=0); Linux through the ubuntu-latest runner in .github/workflows/ci.yml (not measured here). |
 
-## Quick start
-
-```bash
-python3 evaluate.py
-python3 mutants.py
-```
-
 ## Quickstart
 
 ```bash
@@ -65,6 +58,9 @@ python3 agent.py --out traces      # run the scripted agent, write one trace per
 python3 verify.py traces --expect  # verify every trace against the run list, print the run report
 python3 evaluate.py                # run the tamper suite, print N/N results
 ```
+
+The 60-second check needs no key and no install: `python3 evaluate.py` (tamper suite, makes its
+own random key) and `python3 mutants.py` (needs pytest, see below). The block above is the keyed flow for real traces.
 
 `verify.py` needs the same `TRACE_KEY` the recorder used. A missing, short or
 wrong key is refused (exit 2 for missing or short, 1 for a wrong key).
@@ -352,7 +348,7 @@ input and CLI contract tests, and checks of the README's own claims.
   recorded label, and a key holder can write one).
 - Synthetic data, one scripted agent, seventeen tamper classes. Real agents add
   failure modes this suite does not cover.
-- The pytest suite was not run for the README restructuring; only the two oracles named in the Ticket were run.
+- The 2026-10-25 README restructuring ran only the two oracles named in the Ticket. The pytest suite was run in full on 2026-12-13: 165 passed.
 
 ## Java verifier
 
@@ -470,6 +466,8 @@ Last line of `python3 mutants.py`:
 ```text
 mutants killed 18/18
 ```
+
+Re-measured on 2026-12-13 on macOS: `python3 -m pytest -q` printed `165 passed in 31.81s`, `python3 evaluate.py` ended with the same last line, `python3 mutants.py` ended with `mutants killed 18/18`.
 
 ## Change log
 
