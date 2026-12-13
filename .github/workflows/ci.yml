@@ -25,7 +25,7 @@ jobs:
 
       - name: Install dependencies
         # Standard library only; pytest is the single install.
-        run: pip install pytest
+        run: pip install --require-hashes -r requirements-dev.txt
 
       - name: Run pytest
         run: python3 -m pytest -v --tb=short
