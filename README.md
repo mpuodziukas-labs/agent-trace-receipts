@@ -1,6 +1,6 @@
 # agent-trace-receipts
 
-Proves: agent observability and audit trail (OpenTelemetry-style receipts). Verify in 60s: `python3 evaluate.py` (no key, no install; see Quickstart).
+Shows: agent observability and audit trail (OpenTelemetry-style receipts). Run it in 60s: `python3 evaluate.py` (no key, no install; see Quickstart).
 
 Where this fits: NIST AI RMF function MEASURE. Sources in SOURCES.md.
 
@@ -316,7 +316,7 @@ input and CLI contract tests, and checks of the README's own claims.
 
 ## Limitations
 
-- The chain proves integrity, not truth of tool outputs. A tool that returns a
+- The chain shows integrity, not truth of tool outputs. A tool that returns a
   wrong answer produces a perfectly valid trace. Replay only helps where tools
   are deterministic and the data is available at verify time; the expected-run
   check works only because this agent is a deterministic script, and a real
@@ -358,7 +358,7 @@ recorder writes and checks them without importing any Python code. The Merkle
 part is our own design; the design follows RFC 6962/9162 as used by
 transparency logs such as Trillian and Rekor. No code was copied from them.
 
-What it proves:
+What it shows:
 
 - `ChainVerifier` recomputes the keyed chain the way `trace.py` does: record
   i must carry the HMAC-SHA256 of the raw bytes of line i-1 in `prev_hash`,
