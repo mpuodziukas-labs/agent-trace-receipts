@@ -2,6 +2,28 @@
 
 Shows: agent observability and audit trail (OpenTelemetry-style receipts). Run it in 60s: `python3 evaluate.py` (no key, no install; see Quickstart).
 
+<!-- if-then:begin sha=6612db58 -->
+Refuses a recorded agent trace whose hash chain, replay output or run list does not match.
+
+| if | then | expect |
+|---|---|---|
+| you want to see a planted edit (quantity 7 changed to 8) in one trace refused while 18 other traces verify | run `bash scripts/planted-demo.sh` | exit 1, last lines below |
+
+```text
+  load_invoice   n=18  p50=0.007 ms  max=0.009 ms
+  load_po        n=17  p50=0.002 ms  max=0.021 ms
+failures (rc!=0 steps): 3
+mismatches caught: 10/11
+verified 18/19 traces
+```
+
+| caught | limit |
+|---|---|
+| the edited trace refused: hash chain broken; replay output hash differs from recorded output; trace differs from the agent run; verified 18/19 traces; mismatches caught 10/11 | Replacing a trace with an older valid one is not detected; truth of tool outputs and key management are out of scope. |
+
+Exit 1 here is the gate holding this repo's own planted cases. It does not grade any other result.
+<!-- if-then:end -->
+
 Where this fits: NIST AI RMF function MEASURE. Sources in SOURCES.md.
 
 ![CI](https://github.com/mpuodziukas-labs/agent-trace-receipts/actions/workflows/ci.yml/badge.svg)
@@ -100,8 +122,8 @@ In a container: `docker build -t agent-trace-receipts . && docker run --rm agent
 
 A trace verified but the recorded run is wrong in production: a doctored trace was accepted.
 
-1. Freeze: stop treating traces from the affected recorder as evidence, treat `TRACE_KEY` as exposed and record the repo commit and the trace file that misled you.
-2. Replay: run `python3 verify.py` over the offending trace directory with the real key. If it exits 0, add the tamper as a new class in `evaluate.py` and a matching mutant in `mutants.py`, fix the owning check in `verify.py`, then run `python3 evaluate.py` and `python3 mutants.py` and expect every count N/N.
+1. Freeze: stop treating traces from the affected recorder as evidence. Treat `TRACE_KEY` as exposed. Record the repo commit and the trace file that misled you.
+2. Replay: run `python3 verify.py` over the offending trace directory with the real key. If it exits 0, add the tamper as a new class in `evaluate.py` and a matching mutant in `mutants.py`. Fix the owning check in `verify.py`. Then run `python3 evaluate.py` and `python3 mutants.py` and expect every count N/N.
 3. Tell: the owner (michael@puodziukas.dev) and everyone who relied on the trace. Name the missing check and the Limitations item that covers it.
 
 ## Normal procedure
@@ -133,8 +155,8 @@ A trace verified but the recorded run is wrong in production: a doctored trace w
 
 A trace verified but the recorded run is wrong in production: a doctored trace was accepted.
 
-1. Freeze: stop treating traces from the affected recorder as evidence, treat `TRACE_KEY` as exposed and record the repo commit and the trace file that misled you.
-2. Replay: run `python3 verify.py` over the offending trace directory with the real key. If it exits 0, add the tamper as a new class in `evaluate.py` and a matching mutant in `mutants.py`, fix the owning check in `verify.py`, then run `python3 evaluate.py` and `python3 mutants.py` and expect every count N/N.
+1. Freeze: stop treating traces from the affected recorder as evidence. Treat `TRACE_KEY` as exposed. Record the repo commit and the trace file that misled you.
+2. Replay: run `python3 verify.py` over the offending trace directory with the real key. If it exits 0, add the tamper as a new class in `evaluate.py` and a matching mutant in `mutants.py`. Fix the owning check in `verify.py`. Then run `python3 evaluate.py` and `python3 mutants.py` and expect every count N/N.
 3. Tell: the owner (michael@puodziukas.dev) and everyone who relied on the trace. Name the missing check and the Limitations item that covers it.
 
 ## Honesty Statement

@@ -1,0 +1,4 @@
+framework	control_id	gate	title
+NIST-800-53r5	AU-9	oracle	Protection of Audit Information
+NIST-800-53r5	SI-7	oracle	Software, Firmware, and Information Integrity
+NIST-800-53r5	SA-11	mutants	Developer Testing and Evaluation
