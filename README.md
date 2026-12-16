@@ -46,6 +46,7 @@ The title line this README carried before the standard layout, kept as written:
 | Out of scope | Truth of tool outputs, key management, non-repudiation toward a third party, older-valid-trace replacement and concurrent tool calls (see Limitations). |
 | Owner | Michael Puodziukas, michael@puodziukas.dev |
 | Opened | 2026-10-02 |
+| Last verified | 2026-10-25, `\| Tampered traces refused: reversed_times \| 19/19 \|` |
 | Oracle | `python3 evaluate.py`, last line `\| Tampered traces refused: reversed_times \| 19/19 \|`; `python3 mutants.py`, last line `mutants killed 18/18` |
 | Dependencies | Runtime: Python 3 standard library only. Test: pytest. |
 | Supported platforms | macOS (both oracles measured here, rc=0); Linux through the ubuntu-latest runner in .github/workflows/ci.yml (not measured here). |
@@ -94,6 +95,39 @@ In a container: `docker build -t agent-trace-receipts . && docker run --rm agent
 | `agent.py` refuses to write a trace | The trace file already exists and the recorder will not overwrite it | Pass `--force` only when the old trace is not needed | `python3 agent.py --out traces --force` |
 | `mutants.py` prints a LIVE line | A removed defense that the tests do not detect, which is a gap in the tests | Add or tighten a test until that line prints RED | `python3 mutants.py` |
 | `mutants.py` prints `control FAIL` or `pattern matched` | The unmodified tests fail in the copy (for example pytest is missing), or the source line a mutant targets has moved | Run `python3 -m pip install --require-hashes -r requirements-dev.txt`, or update the pattern in `mutants.py` | `python3 mutants.py` |
+
+## Emergency procedure
+
+A trace verified but the recorded run is wrong in production: a doctored trace was accepted.
+
+1. Freeze: stop treating traces from the affected recorder as evidence, treat `TRACE_KEY` as exposed and record the repo commit and the trace file that misled you.
+2. Replay: run `python3 verify.py` over the offending trace directory with the real key. If it exits 0, add the tamper as a new class in `evaluate.py` and a matching mutant in `mutants.py`, fix the owning check in `verify.py`, then run `python3 evaluate.py` and `python3 mutants.py` and expect every count N/N.
+3. Tell: the owner (michael@puodziukas.dev) and everyone who relied on the trace. Name the missing check and the Limitations item that covers it.
+
+## Normal procedure
+
+1. From the repo root run `python3 evaluate.py`. It needs no key from you, runs the scripted agent over every invoice, applies every tamper class to the clean traces and prints one table.
+2. Read the table. A row counts as refused only when the check that owns that tamper class fires. PASS means every row reads N/N. The first rows of the output read exactly:
+
+```text
+| Check | Result |
+|---|---|
+| Planted mismatches caught | 11/11 |
+```
+
+3. Run `python3 mutants.py` to prove the tests can fail. It copies the repo to a temporary directory, removes one defense at a time and requires the matching tests to go red. PASS ends with `mutants killed 18/18`.
+4. To verify real traces, export `TRACE_KEY` as in the Quickstart section, then run `python3 verify.py traces --expect`. Exit 0 means every trace verified, 1 means a trace was refused, 2 means a usage error.
+
+## Abnormal procedure
+
+| Symptom | Cause | Action | Oracle |
+|---|---|---|---|
+| `evaluate.py` exits 1 and a row is short of N/N | A check no longer fires for the tamper class that row names, or the agent output changed | Find the row name in the table, then read the verifier check that owns that class in `verify.py` | `python3 evaluate.py` |
+| `verify.py` exits 2 | `TRACE_KEY` is missing or short, there are no traces, or the data directory is bad | Export a key of 16 or more characters and pass an existing trace directory | `python3 verify.py traces --expect` |
+| `verify.py` exits 1 and names a reason | The trace was edited, truncated, renamed or recorded with a different key | Read the named reason for the refused file and compare it with the key used by the recorder | `python3 verify.py traces --expect` |
+| `agent.py` refuses to write a trace | The trace file already exists and the recorder will not overwrite it | Pass `--force` only when the old trace is not needed | `python3 agent.py --out traces --force` |
+| `mutants.py` prints a LIVE line | A removed defense that the tests do not detect, which is a gap in the tests | Add or tighten a test until that line prints RED | `python3 mutants.py` |
+| `mutants.py` prints `control FAIL` or `pattern matched` | The unmodified tests fail in the copy (for example pytest is missing), or the source line a mutant targets has moved | Run `pip install pytest`, or update the pattern in `mutants.py` | `python3 mutants.py` |
 
 ## Emergency procedure
 
